@@ -1,0 +1,46 @@
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="m-0">רשימת משימות</h2>
+        <a class="btn btn-primary" [routerLink]="['/tasks/new']">
+            <i class="bi bi-plus-lg me-1"></i> משימה חדשה
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>כותרת</th>
+                    <th>עדיפות</th>
+                    <th>סטטוס</th>
+                    <th>תאריך יעד</th>
+                    <th class="text-end">פעולות</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let t of tasks; trackBy: trackById">
+                    <td>{{ t.title }}</td>
+                    <td><span class="badge" [ngClass]="{
+             'text-bg-success': t.priority === 'נמוכה',
+             'text-bg-warning': t.priority === 'בינונית',
+             'text-bg-danger' : t.priority === 'גבוהה'
+          }">{{ t.priority }}</span></td>
+                    <td>{{ t.status }}</td>
+                    <td>{{ t.dueDate | date: 'dd-MM-yyyy' }}</td>
+                    <td class="text-end d-flex gap-2">
+                        <a class="btn btn-sm btn-outline-secondary me-2" [routerLink]="['/tasks', t.id, 'edit']"
+                            title="עריכה">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <button class="btn btn-sm btn-outline-danger" (click)="handleDeleteTask(t.id)" title="מחיקה">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="!tasks?.length">
+                    <td colspan="5" class="text-center text-muted py-4">אין משימות עדיין…</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

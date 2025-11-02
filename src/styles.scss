@@ -1,1 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
+
+
+
+
+/* Bootstrap 5 */
+@use "bootstrap/scss/bootstrap";
+
+/* Bootstrap Icons */
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+
+
+body {
+    direction: rtl;
+}

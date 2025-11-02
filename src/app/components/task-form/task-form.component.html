@@ -1,0 +1,56 @@
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="m-0">{{ isEdit() ? 'עריכת משימה' : 'משימה חדשה' }}</h2>
+        <a class="btn btn-outline-secondary" [routerLink]="['/tasks']">
+            <i class="bi bi-arrow-right-short"></i> חזרה לרשימה
+        </a>
+    </div>
+
+    <form [formGroup]="taskForm" (ngSubmit)="handleSubmit()" class="row g-3">
+        <div class="col-12">
+            <label class="form-label">כותרת המשימה <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="title" placeholder="לדוגמה: לבדוק את המשימה של דור">
+            <div class="invalid-feedback d-block"
+                *ngIf="taskForm.controls.title.touched && taskForm.controls.title.invalid">
+                חובה למלא כותרת
+            </div>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">תיאור (אופציונלי)</label>
+            <textarea rows="3" class="form-control" formControlName="description"></textarea>
+        </div>
+
+        <div class="col-md-4 col-12">
+            <label class="form-label">עדיפות</label>
+            <select class="form-select" formControlName="priority">
+                <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 col-12">
+            <label class="form-label">סטטוס</label>
+            <select class="form-select" formControlName="status">
+                <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 col-12">
+            <label class="form-label">תאריך יעד <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" formControlName="dueDate">
+            <div class="invalid-feedback d-block"
+                *ngIf="taskForm.controls.dueDate.touched && taskForm.controls.dueDate.invalid">
+                חובה לבחור תאריך יעד
+            </div>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save me-1"></i> {{ isEdit() ? 'עדכון משימה' : 'הוסף משימה' }}
+            </button>
+            <button type="reset" class="btn btn-outline-secondary">
+                ניקוי
+            </button>
+        </div>
+    </form>
+</div>
